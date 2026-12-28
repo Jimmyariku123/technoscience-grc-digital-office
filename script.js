@@ -5,8 +5,8 @@
    Beyond Promises into Performance.
    ===================================================== */
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_URL = "https://bxqnpbwboehtjgcpehmy.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_7COKd07yFSq67vGojSt5TA_VHmWu8zI";
 
 let supabaseClient = null;
 let currentUser = null;
