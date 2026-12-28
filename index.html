@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#102B50">
+
+    <title>TECHNOSCIENCE GRC DIGITAL OFFICE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <button id="menuButton" class="menu-button">☰</button>
+
+    <div class="brand">
+        <div class="brand-logo">MU</div>
+        <div>
+            <strong>TECHNOSCIENCE</strong>
+            <small>GRC DIGITAL OFFICE</small>
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <span id="connectionStatus">Not connected</span>
+        <button id="authButton" class="button light">Sign in</button>
+    </div>
+</header>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <p class="side-label">WORKSPACE</p>
+
+        <nav id="navigation">
+
+            <button class="nav-link active" data-view="home">
+                ⌂ Overview
+            </button>
+
+            <button class="nav-link" data-view="concerns">
+                ◉ Student Concerns
+            </button>
+
+            <button class="nav-link" data-view="support">
+                ♡ Student Support Initiative
+            </button>
+
+            <button class="nav-link" data-view="announcements">
+                ▤ Announcements
+            </button>
+
+            <button class="nav-link" data-view="meetings">
+                ▦ Meetings & Representation
+            </button>
+
+            <button class="nav-link" data-view="engagement">
+                ◎ Student Engagement
+            </button>
+
+            <button class="nav-link" data-view="accountability">
+                ▥ Performance & Accountability
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="side-label">YOUR ACCOUNT</p>
+
+            <div id="accountSummary">
+                Sign in to access your workspace.
+            </div>
+
+            <button id="signOutButton" class="nav-link" hidden>
+                ⇥ Sign out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN APPLICATION CONTENT -->
+
+    <main class="main-content">
+
+        <!-- OVERVIEW -->
+
+        <section id="view-home" class="view active">
+
+            <div class="hero">
+
+                <p class="eyebrow">
+                    MUNI UNIVERSITY · FACULTY OF TECHNOSCIENCE
+                </p>
+
+                <h1>
+                    Beyond Promises<br>
+                    <em>into Performance.</em>
+                </h1>
+
+                <p>
+                    A professional digital office for student
+                    representation, welfare, communication
+                    and accountability.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button class="button white"
+                        data-view="concerns">
+                        Raise a Concern
+                    </button>
+
+                    <button class="button outline"
+                        data-view="announcements">
+                        View Announcements
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <h2>Office Overview</h2>
+                <span>Live workspace</span>
+            </div>
+
+
+            <div class="stat-grid">
+
+                <div class="stat-card">
+                    <p>Total Concerns</p>
+                    <strong id="statConcerns">0</strong>
+                    <small>Student issues received</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Resolved Concerns</p>
+                    <strong id="statResolved">0</strong>
+                    <small>Issues addressed</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Support Requests</p>
+                    <strong id="statSupport">0</strong>
+                    <small>Student applications</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Urgent Concerns</p>
+                    <strong id="statUrgent">0</strong>
+                    <small>Require attention</small>
+                </div>
+
+            </div>
+
+
+            <div class="home-grid">
+
+                <div class="panel">
+                    <h3>Office Services</h3>
+
+                    <button class="service-item"
+                        data-view="concerns">
+                        <span>◉</span>
+                        <div>
+                            <b>Student Concerns</b>
+                            <small>Report academic and welfare challenges.</small>
+                        </div>
+                    </button>
+
+                    <button class="service-item"
+                        data-view="support">
+                        <span>♡</span>
+                        <div>
+                            <b>Student Support Initiative</b>
+                            <small>Request confidential student assistance.</small>
+                        </div>
+                    </button>
+
+                    <button class="service-item"
+                        data-view="engagement">
+                        <span>◎</span>
+                        <div>
+                            <b>Student Consultations</b>
+                            <small>Participate in student engagement.</small>
+                        </div>
+                    </button>
+
+                </div>
+
+
+                <div class="panel">
+                    <h3>Latest Announcements</h3>
+                    <div id="homeAnnouncements">
+                        No announcements published yet.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                <b>Our Commitment</b>
+                Every concern deserves to be heard.
+                Every action should be documented.
+                Every student deserves representation.
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT CONCERNS -->
+
+        <section id="view-concerns" class="view">
+
+            <div class="page-heading">
+                <h1>Student Concerns</h1>
+                <p>
+                    Submit academic, financial, welfare
+                    and other concerns to your GRC office.
+                </p>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+
+                    <h3>Submit a Concern</h3>
+
+                    <form id="concernForm">
+
+                        <label>Concern Title</label>
+                        <input name="title" required
+                            placeholder="Describe your concern">
+
+                        <label>Category</label>
+                        <select name="category" required>
+                            <option value="">Select category</option>
+                            <option>Academic</option>
+                            <option>Financial</option>
+                            <option>Welfare</option>
+                            <option>Facilities</option>
+                            <option>Communication</option>
+                            <option>Other</option>
+                        </select>
+
+                        <label>Priority</label>
+                        <select name="priority">
+                            <option>Normal</option>
+                            <option>High</option>
+                            <option>Urgent</option>
+                        </select>
+
+                        <label>Explain your concern</label>
+                        <textarea name="description"
+                            rows="5" required></textarea>
+
+                        <label class="checkline">
+                            <input type="checkbox"
+                                name="allowContact" checked>
+                            The office may contact me.
+                        </label>
+
+                        <button class="button primary" type="submit">
+                            Submit Concern
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="panel">
+                    <h3>My Submissions</h3>
+
+                    <div id="myConcerns">
+                        Sign in to view your concerns.
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="adminConcernsPanel"
+                class="panel admin-panel" hidden>
+
+                <h3>All Student Concerns</h3>
+
+                <div id="allConcerns"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT SUPPORT INITIATIVE -->
+
+        <section id="view-support" class="view">
+
+            <div class="page-heading">
+                <h1>Student Support Initiative</h1>
+
+                <p>
+                    A confidential channel for students
+                    experiencing financial and welfare challenges.
+                </p>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel">
+
+                    <h3>Request Student Support</h3>
+
+                    <form id="supportForm">
+
+                        <label>Type of Support</label>
+
+                        <select name="support_type" required>
+                            <option value="">Select support type</option>
+                            <option>Emergency Welfare</option>
+                            <option>Financial Difficulty</option>
+                            <option>Academic Materials</option>
+                            <option>Transport</option>
+                            <option>Other</option>
+                        </select>
+
+                        <label>Explain Your Situation</label>
+
+                        <textarea name="description"
+                            rows="6" required></textarea>
+
+                        <label>Amount Requested (UGX)</label>
+
+                        <input type="number"
+                            name="amount_requested"
+                            min="0" step="1000">
+
+                        <p class="form-note">
+                            Submission does not guarantee financial
+                            assistance. Requests are reviewed
+                            confidentially.
+                        </p>
+
+                        <button class="button primary" type="submit">
+                            Submit Support Request
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="panel">
+                    <h3>My Support Requests</h3>
+                    <div id="mySupport">
+                        Sign in to view your requests.
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="adminSupportPanel"
+                class="panel admin-panel" hidden>
+
+                <h3>Support Request Register</h3>
+                <div id="allSupport"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section id="view-announcements" class="view">
+
+            <div class="page-heading">
+                <h1>Official Announcements</h1>
+
+                <p>
+                    Updates and important information
+                    from the Technoscience GRC office.
+                </p>
+            </div>
+
+            <div id="adminAnnouncementPanel"
+                class="panel admin-panel" hidden>
+
+                <h3>Publish Announcement</h3>
+
+                <form id="announcementForm">
+
+                    <label>Announcement Title</label>
+                    <input name="title" required>
+
+                    <label>Category</label>
+                    <select name="category">
+                        <option>General</option>
+                        <option>Academic</option>
+                        <option>Welfare</option>
+                        <option>Meetings</option>
+                        <option>Guild Updates</option>
+                    </select>
+
+                    <label>Message</label>
+                    <textarea name="body" rows="5" required></textarea>
+
+                    <button class="button primary">
+                        Publish Announcement
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="announcementsList">
+                No announcements published yet.
+            </div>
+
+        </section>
+
+
+        <!-- MEETINGS AND REPRESENTATION -->
+
+        <section id="view-meetings" class="view">
+
+            <div class="page-heading">
+                <h1>Meetings & Representation</h1>
+
+                <p>
+                    Document meetings, student consultations,
+                    decisions and action points.
+                </p>
+            </div>
+
+            <div id="adminMeetingPanel"
+                class="panel admin-panel" hidden>
+
+                <h3>Record Meeting</h3>
+
+                <form id="meetingForm">
+
+                    <label>Meeting Title</label>
+                    <input name="title" required>
+
+                    <label>Meeting Date</label>
+                    <input type="date" name="meeting_date" required>
+
+                    <label>Agenda</label>
+                    <textarea name="agenda" rows="3"></textarea>
+
+                    <label>Minutes and Decisions</label>
+                    <textarea name="minutes" rows="5"></textarea>
+
+                    <label>Action Points</label>
+                    <textarea name="action_points" rows="3"></textarea>
+
+                    <button class="button primary">
+                        Save Meeting Record
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="meetingsList"></div>
+
+        </section>
+
+
+        <!-- STUDENT ENGAGEMENT -->
+
+        <section id="view-engagement" class="view">
+
+            <div class="page-heading">
+                <h1>Student Engagement</h1>
+
+                <p>
+                    Collect student feedback and understand
+                    the priorities of Technoscience students.
+                </p>
+            </div>
+
+            <div id="adminSurveyPanel"
+                class="panel admin-panel" hidden>
+
+                <h3>Create Student Consultation</h3>
+
+                <form id="surveyForm">
+
+                    <label>Survey Title</label>
+                    <input name="title" required>
+
+                    <label>Question</label>
+                    <textarea name="question" required></textarea>
+
+                    <label>Options (one per line)</label>
+                    <textarea name="options" rows="4"
+                        placeholder="Academic support&#10;Student welfare&#10;Financial inclusion"></textarea>
+
+                    <button class="button primary">
+                        Publish Consultation
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="surveysList"></div>
+
+        </section>
+
+
+        <!-- PERFORMANCE AND ACCOUNTABILITY -->
+
+        <section id="view-accountability" class="view">
+
+            <div class="page-heading">
+                <h1>Performance & Accountability</h1>
+
+                <p>
+                    Track leadership commitments,
+                    progress and measurable outcomes.
+                </p>
+            </div>
+
+            <div id="adminCommitmentPanel"
+                class="panel admin-panel" hidden>
+
+                <h3>Add Leadership Commitment</h3>
+
+                <form id="commitmentForm">
+
+                    <label>Commitment</label>
+                    <input name="title" required>
+
+                    <label>Expected Outcome</label>
+                    <textarea name="description" rows="3"></textarea>
+
+                    <label>Target Date</label>
+                    <input type="date" name="target_date">
+
+                    <label>Status</label>
+                    <select name="status">
+                        <option>Not started</option>
+                        <option>In progress</option>
+                        <option>Completed</option>
+                        <option>On hold</option>
+                    </select>
+
+                    <button class="button primary">
+                        Save Commitment
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="commitmentsList"></div>
+
+        </section>
+
+
+        <footer class="footer">
+            <b>TECHNOSCIENCE GRC DIGITAL OFFICE</b>
+            <span>Muni University · Faculty of Technoscience</span>
+            <span>Beyond Promises into Performance.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SIGN-IN DIALOG -->
+
+<dialog id="authDialog">
+
+    <button id="closeAuth" class="close-button">×</button>
+
+    <h2 id="authTitle">Sign In</h2>
+
+    <p>Access your student or councillor workspace.</p>
+
+    <form id="authForm">
+
+        <label>Email Address</label>
+        <input name="email" type="email" required>
+
+        <label>Password</label>
+        <input name="password" type="password"
+            minlength="8" required>
+
+        <button id="authSubmit" class="button primary">
+            Sign In
+        </button>
+
+    </form>
+
+    <p>
+        <span id="authSwitchText">New here?</span>
+        <button id="authSwitch" class="text-button" type="button">
+            Create Student Account
+        </button>
+    </p>
+
+    <small>
+        Administrator access is assigned separately.
+        Student registration does not grant administrative privileges.
+    </small>
+
+</dialog>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
