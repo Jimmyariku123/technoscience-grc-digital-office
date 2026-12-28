@@ -5,7 +5,7 @@
    Beyond Promises into Performance.
    ===================================================== */
 
-const SUPABASE_URL = "https://bxqnpbwboehtjgcpehmy.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://bxqnpbwboehtjgcpehmy.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_7COKd07yFSq67vGojSt5TA_VHmWu8zI";
 
 let supabaseClient = null;
